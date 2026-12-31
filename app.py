@@ -120,11 +120,13 @@ if keyword:
 
         st.success(f"找到 {len(df_show)} 筆資料")
 
-        st.dataframe(
-            df_show,
-            use_container_width=True,
-            hide_index=True
-        )
+        try:
+            st.dataframe(df_show, use_container_width=True, hide_index=True)
+        except ImportError:
+            import logging
+            logging.exception("Unable to load interactive table")
+            st.caption("互動表格暫時無法載入，以下顯示靜態表格。")
+            st.html('<div style="overflow-x:auto">' + df_show.to_html(index=False, escape=True) + '</div>')
 
 
 # =========================
